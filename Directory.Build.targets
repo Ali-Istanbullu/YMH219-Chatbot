@@ -1,0 +1,12 @@
+<Project>
+
+  <!-- WebView2 paketi her .NET projesine WPF denetimini de (Microsoft.Web.WebView2.Wpf.dll) referans olarak ekliyor.
+       Biz WinForms kullaniyoruz; bu gereksiz referans "WindowsBase surum cakismasi" (MSB3277) uyarisi veriyor.
+       Derleme referanslari cozulmeden once cikarilir. -->
+  <Target Name="WebView2WpfReferansiniCikar" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+</Project>
