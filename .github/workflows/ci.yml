@@ -1,0 +1,45 @@
+# CI: her push ve pull request'te derle + test et (temiz bir Windows sunucusunda).
+# Birim ve smoke testleri basarisizsa build kirmizi olur.
+# Gercek Gemini smoke testi sadece GEMINI_TEST_ANAHTARI sirri tanimliysa calisir (yoksa "atlandi"); DI, DPAPI ve
+# exe acilip kapanma (WebView2 dahil) her zaman calisir. Anahtar repoda YOK: Settings > Secrets > Actions'ta tanimlanir.
+# Tek is (job): derleme bir kez yapilir. Derleme basariliysa test adimlarinin HEPSI calisir; biri kirmizi olsa da
+# digerleri calisir ve sonuclari gorunur (job sonunda yine kirmizi olur).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  derle-ve-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Paketleri indir
+        run: dotnet restore
+
+      - name: Derle
+        id: derle
+        run: dotnet build --no-restore -c Release
+
+      - name: Birim testleri
+        if: ${{ !cancelled() && steps.derle.outcome == 'success' }}
+        run: dotnet test tests/Chatbot.UnitTests --no-build -c Release
+
+      - name: Smoke testleri (DI, DPAPI, exe acilip kapaniyor mu, gercek Gemini)
+        if: ${{ !cancelled() && steps.derle.outcome == 'success' }}
+        env:
+          GEMINI_TEST_ANAHTARI: ${{ secrets.GEMINI_TEST_ANAHTARI }}
+        run: dotnet test tests/Chatbot.SmokeTests --no-build -c Release --logger "console;verbosity=detailed"
+
+      # Bulut sunucusunun hizi degisken: performans testi kirmizi olsa da build kirilmaz, sonuc ciktida gorunur.
+      - name: Performans testleri
+        if: ${{ !cancelled() && steps.derle.outcome == 'success' }}
+        continue-on-error: true
+        run: dotnet test tests/Chatbot.PerformanceTests --no-build -c Release --logger "console;verbosity=detailed"
