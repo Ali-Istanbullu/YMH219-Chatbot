@@ -19,6 +19,9 @@
     <PackageVersion Include="Serilog" Version="4.4.2" />
     <PackageVersion Include="Serilog.Extensions.Logging" Version="10.0.0" />
     <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
+    <!-- Presentation / WinForms -->
+    <PackageVersion Include="Markdig" Version="1.6.0" />
+    <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
     <!-- Testler -->
     <PackageVersion Include="MSTest" Version="4.0.2" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />

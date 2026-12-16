@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Sunum katmani (Clean Architecture "Interface Adapters"): MVP pasif gorunum. AnaSunucu ekranin butun davranisini
+       yonetir, IAnaGorunum'u (formu) sadece arayuz uzerinden bilir; WinForms'u, WebView2'yi, HTTP'yi, dosyayi BILMEZ.
+       Bot cevabindaki Markdown burada guvenli HTML'e cevrilir (Markdig). Birim testleri her yerde calisir. -->
+  <ItemGroup>
+    <PackageReference Include="Markdig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Chatbot.UnitTests" />
+    <InternalsVisibleTo Include="Chatbot.PerformanceTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Chatbot.Application\Chatbot.Application.csproj" />
+  </ItemGroup>
+
+</Project>
