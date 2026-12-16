@@ -1,0 +1,16 @@
+<Project>
+
+  <!-- Butun projelerde ortak ayarlar. Windows projeleri kendi csproj'unda TargetFramework'u degistirir. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Nullable uyarilari hata sayilir: null kaynakli hatalar derlemede yakalansin. -->
+    <WarningsAsErrors>nullable</WarningsAsErrors>
+    <Authors>Ali İstanbullu</Authors>
+    <Copyright>© 2026 Ali İstanbullu</Copyright>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>
