@@ -27,14 +27,30 @@ public sealed class UygulamaSmokeTestleri
         Directory.CreateDirectory(klasor);
     }
 
+    // Exe kapandiktan sonra WebView2'nin tarayici surecleri birkac saniye daha WebView2 klasorundeki dosyalari tutabilir:
+    // 10 sn boyunca tekrar denenir; yine silinemezse gecici klasor birakilir (Windows temizler), test bozulmaz.
     [TestCleanup]
     public void Temizle()
     {
-        if (Directory.Exists(klasor))
+        for (int deneme = 0; Directory.Exists(klasor); deneme++)
         {
-            Directory.Delete(klasor, recursive: true);
+            try
+            {
+                Directory.Delete(klasor, recursive: true);
+            }
+            catch (Exception hata) when (hata is IOException or UnauthorizedAccessException)
+            {
+                if (deneme == 20)
+                {
+                    TestContext.WriteLine($"Gecici klasor silinemedi, birakildi: {klasor} ({hata.Message})");
+                    return;
+                }
+                Thread.Sleep(500);
+            }
         }
     }
+
+    public TestContext TestContext { get; set; } = null!;
 
     private ServiceProvider Servisler() => ChatbotProgram.ServisleriKur(new UygulamaYollari(klasor), Logger.None);
 
