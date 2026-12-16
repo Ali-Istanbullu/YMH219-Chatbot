@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Is kurallari ve varliklar: sohbet, mesaj, hazir roller. HICBIR pakete ve katmana bagli degil. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Chatbot.UnitTests" />
+  </ItemGroup>
+
+</Project>
