@@ -13,7 +13,7 @@ public sealed class SohbetHatasi(SohbetHataTuru tur, Exception? icHata = null)
     private static string MesajOlustur(SohbetHataTuru tur) => tur switch
     {
         SohbetHataTuru.AnahtarYok =>
-            "Gemini API anahtarı girilmemiş. Ayarlar > API anahtarı'ndan anahtarınızı girin.",
+            "Gemini API anahtarı girilmemiş. 'API anahtarı' düğmesinden anahtarınızı girin.",
         SohbetHataTuru.AnahtarGecersiz =>
             "Gemini API anahtarı geçersiz ya da iptal edilmiş. Google AI Studio'dan anahtarınızı kontrol edip yeniden girin.",
         SohbetHataTuru.Cevrimdisi =>
