@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Application'daki arayuzlerin GERCEK uygulamalari: Gemini (HttpClient + akis + yeniden deneme), sohbet dosyalari
+       (JSON), API anahtari (Windows DPAPI ile sifreli dosya), Serilog. DPAPI yuzunden Windows hedefli. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Linux'ta da derlenebilsin; calisma zamani Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Extensions.Logging" />
+    <PackageReference Include="Serilog.Sinks.File" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Chatbot.UnitTests" />
+    <InternalsVisibleTo Include="Chatbot.PerformanceTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Chatbot.Application\Chatbot.Application.csproj" />
+  </ItemGroup>
+
+</Project>
