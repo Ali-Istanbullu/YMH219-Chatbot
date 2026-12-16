@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Uygulama is akislari (komut/sorgu + isleyici, MediatR), girdi dogrulama (FluentValidation), sohbet mantigi
+       (ChatServisi) ve dis dunyaya acilan arayuzler (LLM istemcisi, sohbet deposu, anahtar kasasi, saat).
+       Domain'i bilir; HTTP'yi, dosyayi, Windows'u ve formu BILMEZ. -->
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Chatbot.UnitTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Chatbot.Domain\Chatbot.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
