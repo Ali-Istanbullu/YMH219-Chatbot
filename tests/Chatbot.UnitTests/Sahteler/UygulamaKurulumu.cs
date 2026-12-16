@@ -4,6 +4,7 @@ using Chatbot.Application.Llm;
 using Chatbot.Application.Ortak;
 using Chatbot.Application.Sohbetler;
 using Chatbot.Domain.Sohbetler;
+using Chatbot.Presentation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -11,7 +12,8 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Chatbot.UnitTests.Sahteler;
 
-// Gercek Application kaydi (MediatR + dogrulama hatti, ChatServisi) + sahte dis servisler. Her test kendi kurulumunu
+// Gercek Application + Sunum kaydi (MediatR + dogrulama hatti, ChatServisi, AnaSunucu) + sahte dis servisler ve
+// sahte gorunum. Her test kendi kurulumunu
 // olusturur.
 internal sealed class UygulamaKurulumu : IDisposable
 {
@@ -22,6 +24,8 @@ internal sealed class UygulamaKurulumu : IDisposable
     public SahteAnahtarKasasi Kasa { get; } = new();
     public SabitSaat Saat { get; } = new();
     public IMediator Arabulucu { get; }
+    public SahteGorunum Gorunum { get; } = new();
+    public AnaSunucu Sunucu => saglayici.GetRequiredService<AnaSunucu>();
 
     public UygulamaKurulumu()
     {
@@ -30,6 +34,8 @@ internal sealed class UygulamaKurulumu : IDisposable
         servisler.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
         servisler.AddSingleton(typeof(ILogger<>), typeof(NullLogger<>));
         servisler.UygulamaKatmaniniEkle();
+        servisler.SunumKatmaniniEkle();
+        servisler.AddSingleton<IAnaGorunum>(Gorunum);
         servisler.AddSingleton<ILlmIstemcisi>(Llm);
         servisler.AddSingleton<ISohbetDeposu>(Depo);
         servisler.AddSingleton<IAnahtarKasasi>(Kasa);
