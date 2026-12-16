@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Birim testleri. Gercek ag ve gercek Gemini yok:
+       - Domain kurallari (sohbet, baslik, gecmis).
+       - Application: ChatServisi ve isleyiciler + dogrulama (gercek MediatR hatti, dis servisler elle yazilmis sahte). -->
+  <PropertyGroup>
+    <!-- Altyapi Windows hedefli (DPAPI, WebView2); testler Linux'ta da derlenip calisir. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Chatbot.Domain\Chatbot.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Chatbot.Application\Chatbot.Application.csproj" />
+  </ItemGroup>
+
+</Project>
