@@ -2,7 +2,9 @@
 
   <!-- Birim testleri. Gercek ag ve gercek Gemini yok:
        - Domain kurallari (sohbet, baslik, gecmis).
-       - Application: ChatServisi ve isleyiciler + dogrulama (gercek MediatR hatti, dis servisler elle yazilmis sahte). -->
+       - Application: ChatServisi ve isleyiciler + dogrulama (gercek MediatR hatti, dis servisler elle yazilmis sahte).
+       - Infrastructure: Gemini istek/akis/hata ve yeniden deneme hatti (gercek DI, ag yerine SahteHttpIsleyici),
+         sohbet dosyalari (gecici klasorde gercek dosya), DPAPI anahtar kasasi (sadece Windows'ta). -->
   <PropertyGroup>
     <!-- Altyapi Windows hedefli (DPAPI, WebView2); testler Linux'ta da derlenip calisir. -->
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
@@ -21,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Chatbot.Domain\Chatbot.Domain.csproj" />
     <ProjectReference Include="..\..\src\Chatbot.Application\Chatbot.Application.csproj" />
+    <ProjectReference Include="..\..\src\Chatbot.Infrastructure\Chatbot.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
