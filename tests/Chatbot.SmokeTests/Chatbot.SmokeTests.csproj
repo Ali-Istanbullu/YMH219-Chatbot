@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Smoke testleri: gercek parcalar Windows'ta birlikte calisiyor mu? (WinForms + WebView2 + DPAPI: SADECE Windows)
+       - Chatbot.exe'nin gercek DI kayitlari eksiksiz, pencere ve sunucu olusuyor.
+       - Exe acilir ve duzgun kapanir (gecici veri klasoruyle; gercek sohbetlere ve anahtara dokunmaz).
+       - Gercek Gemini'ye kisa bir soru: SADECE GEMINI_TEST_ANAHTARI ortam degiskeni varsa (yoksa "Inconclusive").
+         Anahtar koda/repoya yazilmaz; CI'da GitHub sirri olarak verilebilir. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Chatbot.WinForms\Chatbot.WinForms.csproj" />
+  </ItemGroup>
+
+</Project>

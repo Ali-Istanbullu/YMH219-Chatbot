@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Performans testleri: sohbet dosyalari (100 sohbet x 40 mesaj) ilk okuma ve kaydetme, uzun Markdown -> HTML (akista
+       her parcada calisir), baglam olusturma (1000 mesaj), Gemini akis olayi cozme.
+       Esikler olculerek kondu (olcum ciktiya yazilir); CI'da build'i kirmaz (bulut sunucusunun hizi degisken). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Chatbot.Infrastructure\Chatbot.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Chatbot.Presentation\Chatbot.Presentation.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Chatbot.UnitTests" />
+    <InternalsVisibleTo Include="Chatbot.PerformanceTests" />
   </ItemGroup>
 
   <ItemGroup>

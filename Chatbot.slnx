@@ -3,8 +3,12 @@
     <Project Path="src/Chatbot.Domain/Chatbot.Domain.csproj" />
     <Project Path="src/Chatbot.Application/Chatbot.Application.csproj" />
     <Project Path="src/Chatbot.Infrastructure/Chatbot.Infrastructure.csproj" />
+    <Project Path="src/Chatbot.Presentation/Chatbot.Presentation.csproj" />
+    <Project Path="src/Chatbot.WinForms/Chatbot.WinForms.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Chatbot.PerformanceTests/Chatbot.PerformanceTests.csproj" />
+    <Project Path="tests/Chatbot.SmokeTests/Chatbot.SmokeTests.csproj" />
     <Project Path="tests/Chatbot.UnitTests/Chatbot.UnitTests.csproj" />
   </Folder>
 </Solution>
